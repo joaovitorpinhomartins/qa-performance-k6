@@ -1,0 +1,202 @@
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+     execution: local
+        script: k6/scenarios/stress.js
+        output: -
+     scenarios: (100.00%) 5 scenarios, 300 max VUs, 5m25s max duration (incl. graceful stop):
+              * vus_020: 20 looping VUs for 1m0s (gracefulStop: 5s)
+              * vus_050: 50 looping VUs for 1m0s (startTime: 1m5s, gracefulStop: 5s)
+              * vus_100: 100 looping VUs for 1m0s (startTime: 2m10s, gracefulStop: 5s)
+              * vus_200: 200 looping VUs for 1m0s (startTime: 3m15s, gracefulStop: 5s)
+              * vus_300: 300 looping VUs for 1m0s (startTime: 4m20s, gracefulStop: 5s)
+
+[... barras de progresso omitidas ...]
+
+  █ THRESHOLDS 
+
+    http_req_duration{nivel:vus_020,operacao:consultar_estoque}
+    ✓ 'p(95)<300' p(95)=13.11ms
+
+    http_req_duration{nivel:vus_020,operacao:consultar_pedidos}
+    ✓ 'p(95)<300' p(95)=17.74ms
+
+    http_req_duration{nivel:vus_020,operacao:emitir_pedido}
+    ✓ 'p(95)<500' p(95)=17.13ms
+
+    http_req_duration{nivel:vus_050,operacao:consultar_estoque}
+    ✓ 'p(95)<300' p(95)=244.06ms
+
+    http_req_duration{nivel:vus_050,operacao:consultar_pedidos}
+    ✓ 'p(95)<300' p(95)=214.02ms
+
+    http_req_duration{nivel:vus_050,operacao:emitir_pedido}
+    ✓ 'p(95)<500' p(95)=235.25ms
+
+    http_req_duration{nivel:vus_100,operacao:consultar_estoque}
+    ✗ 'p(95)<300' p(95)=1.12s
+
+    http_req_duration{nivel:vus_100,operacao:consultar_pedidos}
+    ✗ 'p(95)<300' p(95)=1.13s
+
+    http_req_duration{nivel:vus_100,operacao:emitir_pedido}
+    ✗ 'p(95)<500' p(95)=1.12s
+
+    http_req_duration{nivel:vus_200,operacao:consultar_estoque}
+    ✗ 'p(95)<300' p(95)=3.49s
+
+    http_req_duration{nivel:vus_200,operacao:consultar_pedidos}
+    ✗ 'p(95)<300' p(95)=3.57s
+
+    http_req_duration{nivel:vus_200,operacao:emitir_pedido}
+    ✗ 'p(95)<500' p(95)=3.51s
+
+    http_req_duration{nivel:vus_300,operacao:consultar_estoque}
+    ✗ 'p(95)<300' p(95)=10s
+
+    http_req_duration{nivel:vus_300,operacao:consultar_pedidos}
+    ✗ 'p(95)<300' p(95)=9.99s
+
+    http_req_duration{nivel:vus_300,operacao:emitir_pedido}
+    ✗ 'p(95)<500' p(95)=9.99s
+
+    http_req_failed
+    ✓ 'rate<0.5' rate=2.75%
+
+      {nivel:vus_020}
+      ✓ 'rate<0.01' rate=0.00%
+
+      {nivel:vus_050}
+      ✓ 'rate<0.01' rate=0.00%
+
+      {nivel:vus_100}
+      ✓ 'rate<0.01' rate=0.00%
+
+      {nivel:vus_200}
+      ✓ 'rate<0.01' rate=0.00%
+
+      {nivel:vus_300}
+      ✗ 'rate<0.01' rate=16.51%
+
+    http_reqs{nivel:vus_020}
+    ✓ 'count>=0' count=2143
+
+    http_reqs{nivel:vus_050}
+    ✓ 'count>=0' count=5034
+
+    http_reqs{nivel:vus_100}
+    ✓ 'count>=0' count=4989
+
+    http_reqs{nivel:vus_200}
+    ✓ 'count>=0' count=3700
+
+    http_reqs{nivel:vus_300}
+    ✓ 'count>=0' count=3178
+
+    pedidos_listados{nivel:vus_020}
+    ✓ 'max>=0' max=541
+
+    pedidos_listados{nivel:vus_050}
+    ✓ 'max>=0' max=1852
+
+    pedidos_listados{nivel:vus_100}
+    ✓ 'max>=0' max=2466
+
+    pedidos_listados{nivel:vus_200}
+    ✓ 'max>=0' max=4082
+
+    pedidos_listados{nivel:vus_300}
+    ✓ 'max>=0' max=4620
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 38088  117.144058/s
+    checks_succeeded...: 97.24% 37038 out of 38088
+    checks_failed......: 2.75%  1050 out of 38088
+
+    ✗ consultar pedidos: status 200
+      ↳  97% — ✓ 4631 / ✗ 129
+    ✗ consultar pedidos: devolve uma lista
+      ↳  97% — ✓ 4631 / ✗ 129
+    ✗ consultar estoque: status 200
+      ↳  97% — ✓ 6503 / ✗ 172
+    ✗ consultar estoque: devolve uma lista
+      ↳  97% — ✓ 6503 / ✗ 172
+    ✗ relatório: status 200
+      ↳  96% — ✓ 899 / ✗ 29
+    ✗ relatório: devolve uma lista
+      ↳  96% — ✓ 899 / ✗ 29
+    ✗ emitir pedido: status 201
+      ↳  97% — ✓ 4779 / ✗ 134
+    ✗ emitir pedido: pedido pendente
+      ↳  97% — ✓ 4779 / ✗ 134
+    ✗ agendar pedido: status 200
+      ↳  96% — ✓ 1707 / ✗ 61
+    ✗ agendar pedido: pedido agendado
+      ↳  96% — ✓ 1707 / ✗ 61
+
+    CUSTOM
+    bytes_lista_pedidos..............................: avg=622789.318074 min=2        med=630651   max=1239253  p(90)=1105321  p(95)=1167880 
+    emissoes_sem_confirmacao.........................: 134    0.412133/s
+    falhas_sem_resposta..............................: 525    1.614698/s
+    pedidos_emitidos.................................: 4779   14.698368/s
+    pedidos_listados.................................: avg=2322.88587    min=0        med=2071.5   max=4620     p(90)=3577.5   p(95)=3872.25 
+      { nivel:vus_020 }..............................: avg=107.04        min=0        med=12       max=541      p(90)=461.6    p(95)=534.4   
+      { nivel:vus_050 }..............................: avg=945.513889    min=561      med=639      max=1852     p(90)=1772.7   p(95)=1811.25 
+      { nivel:vus_100 }..............................: avg=1966.44       min=1862     med=1937     max=2466     p(90)=2078.1   p(95)=2112.8  
+      { nivel:vus_200 }..............................: avg=3383.993827   min=3122     med=3318.5   max=4082     p(90)=3740.6   p(95)=3881.6  
+      { nivel:vus_300 }..............................: avg=4357.555556   min=4178     med=4315     max=4620     p(90)=4538.4   p(95)=4579.2  
+
+    HTTP
+    http_req_duration................................: avg=1.58s         min=0s       med=612.02ms max=10.09s   p(90)=4.43s    p(95)=4.94s   
+      { expected_response:true }.....................: avg=1.37s         min=0s       med=593.53ms max=10s      p(90)=4.31s    p(95)=4.58s   
+      { nivel:vus_020,operacao:consultar_estoque }...: avg=4.37ms        min=0s       med=2.54ms   max=86.11ms  p(90)=6.22ms   p(95)=13.11ms 
+      { nivel:vus_020,operacao:consultar_pedidos }...: avg=6.43ms        min=0s       med=3.78ms   max=229.86ms p(90)=9.08ms   p(95)=17.74ms 
+      { nivel:vus_020,operacao:emitir_pedido }.......: avg=5.8ms         min=0s       med=3.17ms   max=225.24ms p(90)=8.37ms   p(95)=17.13ms 
+      { nivel:vus_050,operacao:consultar_estoque }...: avg=43.75ms       min=0s       med=9.13ms   max=532.7ms  p(90)=143.11ms p(95)=244.06ms
+      { nivel:vus_050,operacao:consultar_pedidos }...: avg=45.15ms       min=794.5µs  med=13.24ms  max=580.3ms  p(90)=129.35ms p(95)=214.02ms
+      { nivel:vus_050,operacao:emitir_pedido }.......: avg=42.43ms       min=0s       med=10.17ms  max=541.26ms p(90)=128.56ms p(95)=235.25ms
+      { nivel:vus_100,operacao:consultar_estoque }...: avg=658.96ms      min=32.5ms   med=625.53ms max=1.87s    p(90)=931.51ms p(95)=1.12s   
+      { nivel:vus_100,operacao:consultar_pedidos }...: avg=674.26ms      min=61.72ms  med=639.91ms max=1.96s    p(90)=933.06ms p(95)=1.13s   
+      { nivel:vus_100,operacao:emitir_pedido }.......: avg=651.32ms      min=32.5ms   med=618.38ms max=2.51s    p(90)=925.6ms  p(95)=1.12s   
+      { nivel:vus_200,operacao:consultar_estoque }...: avg=2.76s         min=47.34ms  med=2.77s    max=8.95s    p(90)=3.35s    p(95)=3.49s   
+      { nivel:vus_200,operacao:consultar_pedidos }...: avg=2.78s         min=96.97ms  med=2.78s    max=8.91s    p(90)=3.4s     p(95)=3.57s   
+      { nivel:vus_200,operacao:emitir_pedido }.......: avg=2.75s         min=110.21ms med=2.78s    max=8.94s    p(90)=3.39s    p(95)=3.51s   
+      { nivel:vus_300,operacao:consultar_estoque }...: avg=5.24s         min=22.61ms  med=4.51s    max=10.09s   p(90)=9.99s    p(95)=10s     
+      { nivel:vus_300,operacao:consultar_pedidos }...: avg=5.15s         min=61.76ms  med=4.5s     max=10.07s   p(90)=9.99s    p(95)=9.99s   
+      { nivel:vus_300,operacao:emitir_pedido }.......: avg=5.16s         min=35.37ms  med=4.5s     max=10.06s   p(90)=9.99s    p(95)=9.99s   
+    http_req_failed..................................: 2.75%  525 out of 19072
+      { nivel:vus_020 }..............................: 0.00%  0 out of 2143
+      { nivel:vus_050 }..............................: 0.00%  0 out of 5034
+      { nivel:vus_100 }..............................: 0.00%  0 out of 4989
+      { nivel:vus_200 }..............................: 0.00%  0 out of 3700
+      { nivel:vus_300 }..............................: 16.51% 525 out of 3178
+    http_reqs........................................: 19072  58.658146/s
+      { nivel:vus_020 }..............................: 2143   6.591045/s
+      { nivel:vus_050 }..............................: 5034   15.48265/s
+      { nivel:vus_100 }..............................: 4989   15.344248/s
+      { nivel:vus_200 }..............................: 3700   11.379779/s
+      { nivel:vus_300 }..............................: 3178   9.774307/s
+
+    EXECUTION
+    iteration_duration...............................: avg=2.15s         min=303.36ms med=1.16s    max=10.92s   p(90)=5s       p(95)=5.55s   
+    iterations.......................................: 19035  58.544348/s
+    vus..............................................: 84     min=0            max=300
+    vus_max..........................................: 300    min=300          max=300
+
+    NETWORK
+    data_received....................................: 2.9 GB 8.9 MB/s
+    data_sent........................................: 2.5 MB 7.6 kB/s
+
+
+
+
+running (5m25.1s), 000/300 VUs, 19035 complete and 55 interrupted iterations
+vus_020 ✓ [ 100% ] 20 VUs   1m0s
+vus_050 ✓ [ 100% ] 50 VUs   1m0s
+vus_100 ✓ [ 100% ] 100 VUs  1m0s
+vus_200 ✓ [ 100% ] 200 VUs  1m0s
+vus_300 ✓ [ 100% ] 300 VUs  1m0s

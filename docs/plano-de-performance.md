@@ -74,6 +74,8 @@ Os valores serão refinados depois dos primeiros resultados.
 - **H2**: `GET /pedidos` devolve a lista completa, então o tamanho da resposta e o tempo crescem com o volume.
 - **H3**: o processo é único (um núcleo de CPU), então a saturação deve aparecer em poucas dezenas de usuários.
 
+O veredito de cada hipótese está em [analise-de-resultados.md](analise-de-resultados.md).
+
 ## Métricas observadas
 - Duração das requisições (média, p90, p95, p99), por operação
 - Taxa de falhas e de checks

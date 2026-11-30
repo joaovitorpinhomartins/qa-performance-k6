@@ -7,6 +7,14 @@ apontando gargalos, e não só gerar números.
 
 > Em construção. Os cenários são adicionados em etapas (veja o roteiro no final).
 
+## Principais achados
+
+- A aplicação cumpre os limites até cerca de **50 usuários simultâneos**; com 100, o p95 passa de 1 segundo.
+- O custo de **toda requisição cresce com o número de pedidos acumulados** (cerca de 5 a 6 ms a cada 1.000 pedidos), e a
+  lista de pedidos sem paginação chega a 2 MB com 8.000 pedidos.
+- Com 300 usuários, **16,5% das requisições esgotam o tempo**, e emissões ficam sem confirmação (risco de pedido duplicado).
+- Detalhes, gráficos e recomendações em [Análise de resultados](docs/analise-de-resultados.md).
+
 ## Pré-requisitos
 
 - [k6](https://grafana.com/docs/k6/latest/set-up/install-k6/) (desenvolvido com a v2.4.0)
@@ -116,6 +124,7 @@ Os valores abaixo podem ser trocados com `-e NOME=valor`, por exemplo
 ## Documentação
 
 - [Plano de performance](docs/plano-de-performance.md): limites (SLOs), modelo de carga, hipóteses e limitações
+- [Análise de resultados](docs/analise-de-resultados.md): resultados do volume e do stress, hipóteses, recomendações
 
 ## Estrutura
 
@@ -135,4 +144,4 @@ Os valores abaixo podem ser trocados com `-e NOME=valor`, por exemplo
 - [x] Experimento de volume (custo de cada operação conforme os pedidos se acumulam)
 - [ ] Spike e soak
 - [ ] CI com relatório HTML
-- [ ] Análise dos resultados
+- [x] Análise dos resultados (primeira rodada)
