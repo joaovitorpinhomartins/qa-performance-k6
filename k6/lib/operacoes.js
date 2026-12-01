@@ -10,7 +10,9 @@ const CABECALHOS_JSON = { 'Content-Type': 'application/json' };
 // Métricas próprias, usadas para relacionar a latência com o volume de pedidos acumulados
 // e para entender os tipos de falha.
 const pedidosEmitidos = new Counter('pedidos_emitidos');
-const pedidosListados = new Trend('pedidos_listados'); // quantos pedidos a listagem devolveu (amostrado)
+// Pedidos acumulados vistos pela listagem: o total do cabeçalho X-Total-Count (versão paginada da aplicação)
+// ou, na versão antiga, o tamanho da lista devolvida (lido por amostragem).
+const pedidosListados = new Trend('pedidos_listados');
 const bytesListaPedidos = new Trend('bytes_lista_pedidos'); // tamanho da resposta, em bytes
 const falhasSemResposta = new Counter('falhas_sem_resposta'); // tempo esgotado ou conexão recusada/interrompida
 const falhasHttp = new Counter('falhas_http'); // respostas 4xx e 5xx
@@ -55,9 +57,14 @@ export function consultarPedidos() {
     'consultar pedidos: devolve uma lista': () => ehLista,
   });
   if (ehLista) {
-    bytesListaPedidos.add(res.body.length);
-    // Interpretar a lista inteira é caro (chega a 1 MB), então só 1 a cada LISTAGEM_AMOSTRA consultas.
-    if (consultasDeListagem++ % LISTAGEM_AMOSTRA === 0) pedidosListados.add(res.json().length);
+    bytesListaPedidos.add(res.body.length, tagsExtras);
+    const total = res.headers['X-Total-Count'];
+    if (total !== undefined) {
+      pedidosListados.add(Number(total), tagsExtras);
+    } else if (consultasDeListagem++ % LISTAGEM_AMOSTRA === 0) {
+      // Versão antiga: interpretar a lista inteira é caro (chega a 1 MB), então só 1 a cada LISTAGEM_AMOSTRA consultas.
+      pedidosListados.add(res.json().length, tagsExtras);
+    }
   }
   return res;
 }
